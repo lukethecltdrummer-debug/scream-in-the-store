@@ -51,7 +51,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:
  <div id="tag"><p id="sname">Store</p><div class="big"><span id="pts">0</span><small id="goal">/150 noise</small></div><div id="bar"><i></i></div></div>
  <div id="st"><div id="heat">Blending in</div><div id="strikes"></div><button id="pause">Pause</button><button id="view">1st person</button></div><div id="crew" hidden></div><canvas id="map" width="208" height="208"></canvas>
  <div id="say" aria-live="polite"></div><div id="mk" hidden></div><div id="arr" hidden><i></i></div>
- <div id="joy"><i></i></div>
+ <div id="joy"><i></i></div><button id="sty"><small>Your scream, tap to change</small><span id="styn">Classic</span></button>
  <button id="breath" class="act" hidden>Hold<br>breath</button>
  <button id="hide" class="act" hidden>Hide</button><button id="blame" class="act" hidden>Blame</button><button id="tp" class="act" hidden>TP pile</button><div id="talk" hidden><b id="tw"></b><p id="tl"></p><div><button id="r0">Say sorry</button><button id="r1">Deny it</button><button id="r2">Scream</button><button id="r3" hidden></button></div><section id="sus" hidden><span>How sure they are</span><i><u></u></i></section></div>
  <button id="scr" class="act">Scream</button>
@@ -68,6 +68,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:
 .row button:disabled{opacity:.75}.row #go{background:var(--red);border-color:var(--red);font-size:26px;flex:1 1 150px}
 #onl{display:grid;gap:10px;background:#10181ccc;border-radius:6px;padding:14px}#onl h2{font-size:26px}#onj,#onr{display:grid;gap:10px}#onl input{flex:1 1 130px;min-height:52px;font:600 18px Barlow,sans-serif;padding:0 14px;border:0;border-radius:4px;background:#fff;color:#111;user-select:text;-webkit-user-select:text}#onl .row button{flex:1 1 130px;padding:0 12px}#oopen{background:var(--tag)!important;color:#111}#onote{font-size:15px}#slist{display:grid;gap:6px}#slist button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 14px;border-radius:4px;background:#fff;color:#111;text-align:left}#slist strong{display:block;font-size:21px;font-weight:700}#slist small{display:block;font:500 14px/1.25 Barlow,sans-serif;margin-top:3px}#slist b{font-size:24px;white-space:nowrap}#slist .live{background:var(--tag)}#olist div,#crew div{display:flex;justify-content:space-between;gap:10px}#olist b{font-weight:500;opacity:.8}#ocode{font-size:20px}
 #pick{position:fixed;inset:0;z-index:5;background:#10181c;overflow-y:auto;touch-action:pan-y;padding:calc(20px + var(--t)) calc(14px + var(--r)) calc(24px + var(--b)) calc(14px + var(--l))}#pick[hidden]{display:none}#pick h2{font-size:38px;line-height:1;margin:0 auto 14px;max-width:720px}#pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:720px;margin:auto}#pk button{background:#fff;color:#111;border-radius:6px;overflow:hidden;padding:0 0 10px;font-size:22px;border:3px solid #fff}#pk button.sel{background:var(--tag);border-color:var(--tag)}#pk canvas{display:block;width:100%;aspect-ratio:4/5;background:#26333a;margin-bottom:8px}
+#sty{position:absolute;pointer-events:auto;left:calc(14px + var(--l));bottom:calc(164px + var(--b));background:#111c;border-radius:4px;padding:8px 12px 9px;min-height:48px;text-align:left;font-size:21px;line-height:1}#sty small{display:block;font:500 13px/1.2 Barlow,sans-serif;margin-bottom:3px}
 #note{font-size:14px;opacity:.85;min-height:1.4em}
 </style>
 <div id="pick" hidden><h2>Who do you want to be?</h2><div id="pk"></div></div>
@@ -77,7 +78,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:
  <div id="lv"></div>
  <div class="row"><button id="go" disabled>Opening the store</button><button id="mic">Use my real voice</button><button id="look">Character</button></div>
  <div id="onl"><h2>Servers</h2><p id="onote">Checking the connection...</p><div id="onj"><div class="row"><input id="nick" maxlength="14" placeholder="Your name" aria-label="Your name" autocomplete="off"></div><div class="row"><button id="oopen" disabled>Quick join</button><button id="oinv" hidden>Invite friends</button></div><div id="slist" aria-label="Servers"></div><div class="row"><input id="sname2" maxlength="18" placeholder="Server name" aria-label="Server name" autocomplete="off"><button id="omake" disabled>Make server</button></div><div class="row"><input id="code" maxlength="6" placeholder="Private code" aria-label="Private code" autocomplete="off" autocapitalize="characters"><button id="opriv" disabled>Private</button></div></div><div id="onr" hidden><b id="ocode"></b><div id="olist"></div><div class="row"><button id="oleave">Leave online</button></div></div></div>
- <p id="note">Left thumb walks, right thumb looks. On a keyboard: WASD, drag to look, Space screams, E hides, Shift holds your breath, B blames, T drops toilet paper, V changes the view.</p>
+ <p id="note">Left thumb walks, right thumb looks. On a keyboard: WASD, drag to look, Space screams, E hides, Shift holds your breath, B blames, C changes your scream, T drops toilet paper, V changes the view.</p>
 </div></div>
 <script>{
 'use strict';
@@ -662,6 +663,23 @@ function voice(f0,f1,dur,vol,rough){if(!ac||me!==mine)return{stop(){}};const t=a
  for(const[f,Q,a]of[[950,4,1],[1500,6,.9],[2900,7,.75],[3900,8,.4]]){const b=ac.createBiquadFilter(),q=ac.createGain();b.type='bandpass';b.frequency.value=f;b.Q.value=Q;q.gain.value=a;sh.connect(b).connect(q).connect(g0)}
  g0.gain.setValueAtTime(0,t);g0.gain.linearRampToValueAtTime(vol,t+.05);g0.gain.setValueAtTime(vol,t+max(.06,dur-.1));g0.gain.linearRampToValueAtTime(0,t+dur);g0.connect(out);g0.connect(rev);
  return{stop(){const n=ac.currentTime;g0.gain.cancelScheduledValues(n);g0.gain.setTargetAtTime(0,n,.05);src.forEach(o=>{try{o.stop(n+.4)}catch{}})}}}
+/* screams: every style has its own pitch curve, wobble, loudness and mouth shape; every character has their own pitch */
+const SCR=[
+ {n:'Classic',r:1,f:t=>t<.16?lerp(450,1000,t/.16):1000*(1+sin(t*38)*.02)*(1-.1*(t/2.6)**3),j:.09,F:[950,1500,2900,3900]},
+ {n:'Monster roar',r:1.7,f:t=>t<.3?lerp(105,215,t/.3):215*(1+sin(t*9)*.05)*(1-.2*(t/2.6)**2),j:.16,a:t=>.8+.2*sin(t*150),F:[480,980,2100,3100],g:1.9},
+ {n:'High squeal',r:.2,f:t=>t<.1?lerp(900,1750,t/.1):1750*(1+t*.07)*(1+sin(t*52)*.012),j:.015,F:[1750,2700,3500,4400],g:1.3},
+ {n:'Goat',r:.9,f:t=>(t<.12?lerp(300,560,t/.12):560)*(1+sin(t*58)*.13),j:.05,a:t=>.5+.5*max(0,sin(t*58))**.6,F:[720,1900,2600,3600],g:1.3},
+ {n:'Opera',r:.05,f:t=>(t<.35?lerp(430,860,t/.35):860)*(1+sin(t*36)*.045*min(1,t*2)),j:0,F:[820,1180,2800,3250],g:1.9},
+ {n:'Voice crack',r:.7,f:t=>{const k=floor(t/.17)*7919%13;return(k%3?330+k*9:830+k*16)*(1+sin(t*40)*.03)},j:.05,F:[850,1400,2700,3700],g:1.1},
+ {n:'Whoooa',r:.45,f:t=>260+620*sin(min(1,t/2.6)*PI)**1.3*(1+sin(t*33)*.02),j:.03,F:[560,1000,2500,3400],g:1.15}];
+const SPIT=[1,.74,.9,1.12,1.05,.84],SDEF=[0,1,5,2,3,4];
+function scream(sty,look,vol,dur=2.6){if(!ac||me!==mine)return{stop(){}};const s=SCR[sty]||SCR[0],P=(SPIT[look]||1)*(1+(Math.random()-.5)*.08),t0=ac.currentTime,v=vol*(s.g||1),out0=ac.createGain(),am=ac.createGain(),mix=ac.createGain(),sh=ac.createWaveShaper(),cu=new Float32Array(257),src=[];for(let i=0;i<257;i++)cu[i]=Math.tanh((i/128-1)*(1+s.r*4));sh.curve=cu;
+ const N=Math.ceil(dur/.012),fr=new Float32Array(N),ga=new Float32Array(N);let w=0;for(let i=0;i<N;i++){const t=i*dur/N;w=lerp(w,Math.random()*2-1,.3);fr[i]=max(40,s.f(t)*P*(1+w*s.j));ga[i]=s.a?s.a(t):1}
+ for(const[dt,ty,a]of[[0,'sawtooth',.5],[9,'sawtooth',.35],[-1200,'square',.12*s.r]]){const o=ac.createOscillator(),q=ac.createGain();o.type=ty;o.detune.value=dt;o.frequency.value=fr[0];o.frequency.setValueCurveAtTime(fr,t0,dur);q.gain.value=a;o.connect(q).connect(mix);o.start(t0);o.stop(t0+dur+.3);src.push(o)}
+ const nz=ac.createBufferSource(),ng=ac.createGain();nz.buffer=ann;nz.loop=true;ng.gain.value=.03+.2*s.r;nz.connect(ng).connect(mix);nz.start(t0);nz.stop(t0+dur+.3);src.push(nz);mix.connect(sh);
+ s.F.forEach((f,i)=>{const b=ac.createBiquadFilter(),q=ac.createGain();b.type='bandpass';b.frequency.value=f*(.6+.4*P);b.Q.value=4+i;q.gain.value=[1,.9,.7,.4][i];sh.connect(b).connect(q).connect(am)});
+ am.gain.setValueCurveAtTime(ga,t0,dur);am.connect(out0);const g=out0.gain;g.setValueAtTime(0,t0);g.linearRampToValueAtTime(v,t0+.05);g.setValueAtTime(v,t0+max(.06,dur-.12));g.linearRampToValueAtTime(0,t0+dur);out0.connect(out);out0.connect(rev);
+ return{stop(){const n=ac.currentTime;g.cancelScheduledValues(n);g.setTargetAtTime(0,n,.05);src.forEach(o=>{try{o.stop(n+.4)}catch{}})}}}
 const chime=()=>{if(ac)[76,72,79].forEach((n,i)=>note(n,ac.currentTime+i*.28,1.2,.07))};
 
 /* ---------- game state ---------- */
@@ -803,7 +821,7 @@ function newPeer(id){return{id,x:mine.x,z:mine.z,yaw:0,scT:0,cool:0,heat:0,warn:
 function readPeers(){const ps=net.rm.peers(),seen=new Set();let boss=null;net.id=net.id||ps.find(p=>p.sameTab)?.peer;
  for(const q of ps){if(q.sameTab||q.kind!='viewer')continue;const g=q.presence?.g;if(!g||typeof g!='object')continue;seen.add(q.peer);let R=peersNow.get(q.peer);if(!R){if(peersNow.size>=11)continue;peersNow.set(q.peer,R=newPeer(q.peer))}
   R.t=num(g.t,0,1e15,1e15);R.away=!!g.aw;R.play=!!g.on;R.name=txt(g.n,14)||'Player';const L=num(g.c,0,LOOKS.length-1)|0;if(world&&R.look!=L){R.look=L;R.av=dress(mk(false,1),L);R.av.x=num(g.x,0,90);R.av.z=num(g.z,0,90)}
-  R.nx=num(g.x,0,90);R.nz=num(g.z,0,90);R.yaw=num(g.y,-1e4,1e4);R.nh=num(g.h,-1e4,1e4);R.nhid=num(g.i,-2,400,-1)|0;R.nf=Array.isArray(g.f)?g.f.slice(0,4).map(v=>num(v,-1,91)):null;R.ns=!!g.s;R.hold=!!g.b;R.act=g.a&&typeof g.a=='object'?g.a:null;R.run=!!g.r;
+  R.nx=num(g.x,0,90);R.nz=num(g.z,0,90);R.yaw=num(g.y,-1e4,1e4);R.nh=num(g.h,-1e4,1e4);R.nhid=num(g.i,-2,400,-1)|0;R.nf=Array.isArray(g.f)?g.f.slice(0,4).map(v=>num(v,-1,91)):null;R.ns=!!g.s;R.sv=num(g.v,0,SCR.length-1)|0;R.hold=!!g.b;R.act=g.a&&typeof g.a=='object'?g.a:null;R.run=!!g.r;
   const w=q.presence.w;if(w&&typeof w=='object'&&!R.away&&(!boss||R.t<boss.t||(R.t==boss.t&&R.id<boss.id)))boss=Object.assign(R,{w})}
  for(const[k,R]of peersNow)if(!seen.has(k)){drop_(R);peersNow.delete(k)}
  /* who runs the store: the sitting host, else whoever arrived first */
@@ -815,7 +833,7 @@ function takeOver(){const fresh=!net.r&&!G.on;net.host=true;if(G.on)for(const p 
 /* mirror other players in this page: body, hiding place, scream */
 function mirror(dt){for(const R of peersNow.values()){if(!R.av||!R.play)continue;const a=R.av,d=hypot(R.nx-a.x,R.nz-a.z);if(d>5){a.x=R.nx;a.z=R.nz}else{const k=min(1,dt*11);a.x+=(R.nx-a.x)*k;a.z+=(R.nz-a.z)*k}const v=d*11;a.amp=lerp(a.amp,v>.25?min(1,.5+v/5):0,min(1,dt*9));a.run=R.run;if(v>.25)a.ph+=min(v,4.5)*dt*(a.run?2.7:3.8);turn(a,R.nh,dt*12);a.yell=lerp(a.yell||0,R.ns?1:0,min(1,dt*13));a.point=max(0,(a.point||0)-dt);
   R.x=R.nx;R.z=R.nz;
-  if(R.ns&&!R.was){const q=clamp(1.15-hypot(R.x-mine.x,R.z-mine.z)/45,.04,1);R.vo=voice(380+R.look*45,800+R.look*95,2.6,.5*q,1)}if(!R.ns&&R.was&&R.vo){R.vo.stop();R.vo=null}R.was=R.ns;
+  if(R.ns&&!R.was){const q=clamp(1.15-hypot(R.x-mine.x,R.z-mine.z)/45,.04,1);R.vo=scream(R.sv,R.look,.5*q)}if(!R.ns&&R.was&&R.vo){R.vo.stop();R.vo=null}R.was=R.ns;
   const want=R.nhid,cur=!R.hid?-1:R.hid.dyn?-2:R.hid.ix;if(want!=cur){if(R.hid){R.hid.occ=0;if(R.hid.dyn)world.hides=world.hides.filter(h=>h!=R.hid);R.hid=null}
    if(want>=0&&world.base[want]){const h=R.hid=world.base[want];h.occ=1;if(R.nf)[h.fx,h.fz,h.dx,h.dz]=R.nf}else if(want==-2)R.hid={dyn:1,t:'tp',w:1,d:1,h:1.5,n:'Toilet paper pile',x:R.x,z:R.z,yaw:R.yaw,ey:1};
    if(R.hid&&net.host)R.hid.known=ppl.some(p=>p.staff&&(p.st=='chase'||p.st=='tail')&&p.tgt==R&&p.lost<.7&&hypot(p.x-R.x,p.z-R.z)<9)}
@@ -847,7 +865,7 @@ function readWorld(w){const r=num(w.r,0,1e9)|0;if(!world)return;if(w.on&&r!=net.
  const t=Array.isArray(u.t)?u.t:null;if(t&&t[0]!=net.tn){net.tn=t[0];if(mine.hid)toggleHide();if(mine.scT)screamEnd();mine.talk=ppl[num(t[1],0,200)|0]||ppl[0];mine.talkT=9;mine.talkT=40;mine.opts=(Array.isArray(t[4])?t[4]:[]).slice(0,4).map(v=>txt(v,40));if(mine.opts.length<2)mine.opts=['Say sorry','Deny it','Scream'];showTalk(txt(t[2],30),txt(t[3],200),mine.opts,num(t[5],-1,1,-1),mine.talk);mine.talk.saidAt=G.t;mine.hold=false}if(!t&&mine.talk&&!net.wait){mine.talk=null;$('talk').hidden=true}if(!t)net.wait=0;
  if(Array.isArray(u.m))for(const m of u.m.slice(0,4)){const n=num(m?.n,0,1e9);if(n>(net.mn||0)){net.mn=n;if(m.d==2){const k=mine.talk;toLot(num(m.x,1,89,45),num(m.z,71,89,79),k);}else if(m.d==3)mine.ban=20;else if(m.d){mine.talk=null;$('talk').hidden=true;flash();door()}else say(txt(m.s,120),3.4)}}}
 const act=(k,v)=>{net.a={n:(net.a?.n||0)+1,k,v}};
-function netSend(now){if(now-net.sent<75)return;net.sent=now;const h=mine.hid,g={n:net.name,t:net.t,c:mySkin,aw:document.hidden?1:0,on:G.on?1:0,x:+(h?h.x:mine.x).toFixed(2),z:+(h?h.z:mine.z).toFixed(2),y:+mine.yaw.toFixed(2),h:+(pl?pl.h:0).toFixed(2),i:!h?-1:h.dyn?-2:h.ix,s:mine.scT?1:0,b:mine.hold?1:0,r:mine.spd>2.5?1:0,a:net.a||null};if(h)g.f=[h.fx,h.fz,h.dx,h.dz].map(v=>+(+v||0).toFixed(2));
+function netSend(now){if(now-net.sent<75)return;net.sent=now;const h=mine.hid,g={n:net.name,t:net.t,c:mySkin,aw:document.hidden?1:0,on:G.on?1:0,x:+(h?h.x:mine.x).toFixed(2),z:+(h?h.z:mine.z).toFixed(2),y:+mine.yaw.toFixed(2),h:+(pl?pl.h:0).toFixed(2),i:!h?-1:h.dyn?-2:h.ix,s:mine.scT?1:0,v:mine.sv||0,b:mine.hold?1:0,r:mine.spd>2.5?1:0,a:net.a||null};if(h)g.f=[h.fx,h.fz,h.dx,h.dz].map(v=>+(+v||0).toFixed(2));
  const p={g,w:net.host&&net.r?packWorld():null};net.rm.presence(p).catch(()=>{})}
 function netTick(dt,now){readPeers();if(!net)return;if(G.on)mirror(dt);if(!net.host&&net.boss)readWorld(net.boss.w);netSend(now);if(now-net.ui>350){net.ui=now;lobby()}}
 /* endings */
@@ -882,7 +900,7 @@ const keep=()=>{try{localStorage.setItem('scream-store',JSON.stringify(saves))}c
 
 /* ---------- screaming ---------- */
 
-/*NET*/function screamStart(){if(!G.on||me.talk||me.cool>0||me.scT>0)return;me.scT=.001;me.scAt=G.t;me.startled=0;me.mul=me.lastS&&hypot(me.lastS[0]-me.x,me.lastS[1]-me.z)<9?.4:1;if(!micOn)me.v=voice(430+Math.random()*80,900+Math.random()*260,2.6,.5,1);for(const p of ppl)p.hit=0}
+/*NET*/function screamStart(){if(!G.on||me.talk||me.cool>0||me.scT>0)return;me.scT=.001;me.scAt=G.t;me.startled=0;me.mul=me.lastS&&hypot(me.lastS[0]-me.x,me.lastS[1]-me.z)<9?.4:1;if(me===mine){const k=myScr();me.sv=k<0?floor(Math.random()*SCR.length):k;if(!micOn)me.v=scream(me.sv,mySkin,.5)}for(const p of ppl)p.hit=0}
 function screamEnd(){if(!me.scT)return;const d=me.scT;me.scT=0;me.cool=.5+d*.55;if(me.v){me.v.stop();me.v=null}me.lastS=[me.x,me.z];if(cli())return;
  const R=12+d*9;let n=0;bump(.14);for(const p of ppl.filter(p=>p.staff&&!p.lot&&p.st!='chase'&&p.st!='talk'&&hypot(p.x-me.x,p.z-me.z)<R).sort((a,b)=>hypot(a.x-me.x,a.z-me.z)-hypot(b.x-me.x,b.z-me.z)).slice(0,3+lv)){n++;p.st='hear';p.tgt=me;p.wait=.35+Math.random()*.5;p.tx0=me.x+(Math.random()-.5)*2.4;p.tz0=me.z+(Math.random()-.5)*2.4;p.h2=atan2(me.x-p.x,me.z-p.z)}
  if(!n){/* someone always calls it in */const s=ppl.filter(p=>p.staff&&!p.lot&&p.st!='chase'&&p.st!='talk').sort((a,b)=>hypot(a.x-me.x,a.z-me.z)-hypot(b.x-me.x,b.z-me.z))[0];if(s){s.st='hear';s.tgt=me;s.wait=1.6;s.tx0=me.x;s.tz0=me.z}}
@@ -1030,7 +1048,7 @@ function step(dt){G.t+=dt;const ox=me.x,oz=me.z;me.blameT=max(0,me.blameT-dt);me
  pa-=dt;if(pa<0){pa=45;chime();if(!world.L.night&&sayT<0)say(G.pts>40?'PA: “Would whoever is screaming please stop.”':'PA: “Cleanup near the front, please.”',4)}
  if(G.won&&me.z>world.D-1.5&&abs(me.x-world.W/2)<2)finish(true)}
 function hud(){const L=world.L;$('sname').textContent=zone(me.x,me.z);if((mapT=(mapT+1)%3)==0)minimap();$('pts').textContent=min(L.goal,floor(G.pts));$('bar').firstChild.style.width=min(100,G.pts/L.goal*100)+'%';const ch=ppl.some(p=>p.st=='chase'),cch=ppl.some(p=>p.st=='chase'&&p.cop),sr=ppl.some(p=>['hear','go','search','toSpot','check'].includes(p.st)),h=$('heat');h.className=ch?'chase':me.hid?'hid':me.heat>0?'hot':'';if(G.copT>0&&!ch)h.className='cop';h.textContent=cch?'Police! Run!':ch?'Run!':G.copT>0?`Police in ${Math.ceil(G.copT)}s`:me.ban>0?`Banned ${Math.ceil(me.ban)}s`:me.hid?(sr?'Stay quiet':'Hidden'):me.heat>0?`Act normal in ${Math.ceil(me.heat)}s`:G.won?'Leave by the front doors':ppl.some(p=>p.st=='tail'&&hypot(p.x-me.x,p.z-me.z)<12)?'Being watched':'Blending in';
- $('strikes').textContent=STG[min(5,floor(G.warn))];for(const i of['scr','hide','blame','tp','breath','joy'])$(i).style.visibility=me.talk?'hidden':'';const s=$('scr');s.style.setProperty('--p',me.scT?me.scT/2.5*100:me.cool?0:100);s.classList.toggle('off',me.cool>0);
+ $('strikes').textContent=STG[min(5,floor(G.warn))];for(const i of['sty','scr','hide','blame','tp','breath','joy'])$(i).style.visibility=me.talk?'hidden':'';const s=$('scr');s.style.setProperty('--p',me.scT?me.scT/2.5*100:me.cool?0:100);s.classList.toggle('off',me.cool>0);
  const n=me.hid?null:nearSpot(),hb=$('hide');hb.hidden=!n&&!me.hid;hb.textContent=me.hid?'Leave':'Hide';const br=$('breath');br.classList.toggle('on',me.hold);br.style.background=`linear-gradient(0deg,${me.hold?'#5db4e0':'#9fd0e8'} ${me.breath*100}%,#dfeaf0 0)`;cov(me.hid&&!third?1:0);{const q=suspect(),b=$('blame');b.hidden=!q;const t=$('tp');t.hidden=!!me.hid||me.tp<1;t.innerHTML='TP pile<br>×'+me.tp;if(q){const o=project(q.x,2.05,q.z);G.bm=o}else G.bm=null}
  const m=$('mk');let t=null;if(G.won&&!me.hid){const q=project(world.W/2,2.2,world.D-.3);if(q)t=[q,'Exit']}if(!t&&!me.hid){let b=null,bd=me.heat>0?12:5;for(const o of world.hides){const d=hypot(o.x-me.x,o.z-me.z);if(d<bd){const q=project(o.x,1.5,o.z);if(q&&q[0]>40&&q[0]<innerWidth-40){bd=d;b=[q,o.n]}}}t=b}if(G.bm)t=[G.bm,'Blame them?'];m.hidden=!t;if(t){m.textContent=t[1];m.style.transform=`translate(${clamp(t[0][0],60,innerWidth-60)}px,${clamp(t[0][1],150,innerHeight-120)}px) translate(-50%,-50%)`}
  let w=null,wd=15;for(const p of ppl)if(p.staff&&alert_(p)){const d=hypot(p.x-me.x,p.z-me.z);if(d<wd){wd=d;w=p}}const ar=$('arr');ar.hidden=!w;if(w){const a=adiff(atan2(w.x-me.x,-(w.z-me.z)),me.yaw);ar.style.transform=`rotate(${a}rad) translateY(${-min(innerWidth,innerHeight)*.34}px)`;ar.style.opacity=clamp(1.2-wd/15,.25,1)}}
@@ -1056,10 +1074,15 @@ function finish(w,cop){if(net){netFinish(w,cop);return}$('hud').hidden=true;cov(
 $('go').onclick=()=>{if(!net){if(G.paused||picked&&$('go').textContent!='New disguise')start();else choose(start)}else if(net.host)hostStart()};$('pause').onclick=pause;
 $('nick').value=txt(saves.nick,14);$('nick').oninput=()=>{saves.nick=txt($('nick').value,14);keep()};/* who do you want to be? Each tile is the real character, rendered in the store */
 let picked=false,pcb=null,faces_=0;const lookB=()=>$('look').textContent='Character: '+LOOKS[mySkin].n;lookB();
-function choose(cb){pcb=cb;const el=$('pk');if(!el.firstChild)LOOKS.forEach((l,i)=>{const b=document.createElement('button'),c=document.createElement('canvas'),s=document.createElement('span');c.width=240;c.height=300;s.textContent=l.n;b.append(c,s);b.onclick=()=>{mySkin=i;picked=true;saves.look=i;keep();lookB();if(pl)dress(pl,i);$('pick').hidden=true;const f=pcb;pcb=null;audio();if(f)f()};el.append(b)});
+function choose(cb){pcb=cb;const el=$('pk');if(!el.firstChild)LOOKS.forEach((l,i)=>{const b=document.createElement('button'),c=document.createElement('canvas'),s=document.createElement('span');c.width=240;c.height=300;s.textContent=l.n;b.append(c,s);b.onclick=()=>{mySkin=i;picked=true;saves.look=i;keep();lookB();styB();if(pl)dress(pl,i);$('pick').hidden=true;const f=pcb;pcb=null;audio();if(f)f()};el.append(b)});
  [...el.children].forEach((b,i)=>b.classList.toggle('sel',i==mySkin));$('pick').hidden=false;$('pick').scrollTop=0;if(!faces_){faces_=1;let i=0;const one=()=>{if(i>=LOOKS.length)return;if(!world){setTimeout(one,200);return}portrait(i,el.children[i].firstChild);i++;setTimeout(one,16)};setTimeout(one,30)}}
 function portrait(i,c){const op=ppl,g=dress(mk(false,1),i);Object.assign(g,{x:12.6,z:39.6,h:.22,amp:0,path:[],idle:0,start:0,look:-.1,run:false,torch:false});ppl=[g];const z=cv.width<cv.height?41.95:42.2;try{render({x:12.6,y:1.45,z,yaw:0,pit:-.2})}finally{ppl=op}const a=cv.width/cv.height,f=1/Math.tan((a<1?1.25:1.02)/2),d=z-39.6,H=cv.height,px=f*H/2/d,h=2.02*px,w=h*.8,cy=H/2-(.96-1.45+d*Math.tan(.2))*px;c.getContext('2d').drawImage(cv,cv.width/2-w/2,clamp(cy-h/2,0,max(0,H-h)),w,h,0,0,240,300)}
 $('look').onclick=()=>choose(null);
+/* your scream: starts as the character's own, tap to change it. -1 is a surprise every time */
+if(!saves.scr||typeof saves.scr!='object')saves.scr={};
+const myScr=()=>{const v=saves.scr[mySkin];return Number.isInteger(v)&&v>=-1&&v<SCR.length?v:SDEF[mySkin]??0},styB=()=>{$('styn').textContent=myScr()<0?'Surprise me':SCR[myScr()].n};styB();let prev=null;
+const nextScr=()=>{if(me.scT||me.talk)return;let v=myScr()+1;if(v>=SCR.length)v=-1;saves.scr[mySkin]=v;keep();styB();audio();prev?.stop();if(v>=0)prev=scream(v,mySkin,.16,.7)};
+$('sty').onclick=()=>{nextScr();$('sty').blur()};addEventListener('keydown',e=>{if(e.code=='KeyC'&&!e.repeat&&G.on&&e.target.tagName!='INPUT')nextScr()});
 $('oopen').onclick=()=>join(false);$('omake').onclick=makeServer;setInterval(()=>{drawServers();if(net)announce()},1000);$('opriv').onclick=()=>join(true);$('oleave').onclick=()=>leave();
 document.addEventListener('visibilitychange',()=>{if(net){net.sent=0;if(document.hidden)net.host=false;netSend(performance.now())}});
 /* on claude.ai the live room is the platform's. On the game's own website it is server/worker.js, which needs no account. Same calls either way */
